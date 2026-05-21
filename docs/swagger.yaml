@@ -1,0 +1,164 @@
+basePath: /
+definitions:
+  models.GroceryItem:
+    properties:
+      category:
+        type: string
+      count:
+        type: integer
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: A simple CRUD API for managing grocery inventory.
+  title: Grocery Management API
+  version: "1.0"
+paths:
+  /groceries:
+    get:
+      description: Get all grocery items in inventory
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.GroceryItem'
+            type: array
+      summary: List grocery items
+      tags:
+      - groceries
+    post:
+      consumes:
+      - application/json
+      description: Add a new grocery item to inventory
+      parameters:
+      - description: Grocery item payload
+        in: body
+        name: item
+        required: true
+        schema:
+          $ref: '#/definitions/models.GroceryItem'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.GroceryItem'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create grocery item
+      tags:
+      - groceries
+  /groceries/{id}:
+    delete:
+      description: Remove a grocery item from inventory
+      parameters:
+      - description: Grocery Item ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete grocery item
+      tags:
+      - groceries
+    get:
+      description: Fetch a grocery item using its ID
+      parameters:
+      - description: Grocery Item ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.GroceryItem'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get grocery item
+      tags:
+      - groceries
+    put:
+      consumes:
+      - application/json
+      description: Update an existing grocery item
+      parameters:
+      - description: Grocery Item ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated grocery item
+        in: body
+        name: item
+        required: true
+        schema:
+          $ref: '#/definitions/models.GroceryItem'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.GroceryItem'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update grocery item
+      tags:
+      - groceries
+swagger: "2.0"
